@@ -1,5 +1,6 @@
 package pages;
 
+import dto.User;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -17,26 +18,29 @@ public class LoginPage extends BasePage{
     }
 
     @FindBy(xpath = "//*[@type='email']")
-    WebElement emailInput;
+    WebElement inputEmail;
     @FindBy(xpath = "//*[@type='password']")
-    WebElement passwordInput;
+    WebElement inputPassword;
     @FindBy(xpath = "//button[@type='submit']")
     WebElement btnYalla;
     @FindBy(xpath = "//button[@class='positive-button ng-star-inserted']")
     WebElement btnOk;
     @FindBy(xpath = "//a[contains(text(), 'logout')]")
     WebElement btnLogOut;
+    @FindBy(xpath = "//h2[text()='Logged in success']")
+    WebElement popUpSuccessfulLogin;
 
-    public void login(){
-        emailInput.sendKeys("margotest@gmail.com");
-        pause(2);
-        passwordInput.sendKeys("Password123!");
-        pause(2);
+    public void typeLoginForm(User user) {
+        inputEmail.sendKeys(user.getEmail());
+        inputPassword.sendKeys(user.getPassword());
+    }
+
+    public void clickBtnYalla(){
         btnYalla.click();
-        pause(2);
-        btnOk.click();
-        pause(2);
+    }
 
+    public boolean isLoggedInDisplayed(){
+        return isElementDisplayed(popUpSuccessfulLogin);
     }
 
 }

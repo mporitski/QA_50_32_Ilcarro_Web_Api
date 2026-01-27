@@ -1,23 +1,27 @@
 package ui_tests;
 
+import dto.User;
 import manager.AppManager;
-import org.openqa.selenium.By;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.HomePage;
 import pages.LoginPage;
 
-public class LoginTests extends AppManager {
+import static java.sql.DriverManager.getDriver;
 
+public class LoginTests extends AppManager {
     @Test
     public void loginPositiveTest(){
+        User user = User.builder()
+                .email("margotest@gmail.com")
+                .password("Password123!")
+                .build();
         HomePage homePage = new HomePage(getDriver());
-        LoginPage loginPage = new LoginPage(getDriver());
         homePage.clickBtnLogin();
-        loginPage.login();
-        Assert.assertFalse(
-                getDriver().findElements(By.xpath("//a[normalize-space()='Log in']")).size() > 0,
-                "Button 'Log in' is present"
-        );
+        LoginPage loginPage = new LoginPage(getDriver());
+        loginPage.typeLoginForm(user);
+        loginPage.clickBtnYalla();
+        Assert.assertTrue(loginPage.isLoggedInDisplayed());
     }
 }
+

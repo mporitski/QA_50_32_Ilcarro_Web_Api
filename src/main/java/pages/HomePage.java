@@ -18,7 +18,14 @@ public class HomePage extends BasePage{
     @FindBy(xpath = "//a[normalize-space()='Log in']")
     WebElement btnLogin;
 
+    @FindBy(xpath = "//a[normalize-space()='Sign up']")
+    WebElement btnSingUp;
+
     public void clickBtnLogin(){
         btnLogin.click();
+    }
+
+    public void clickBtnSingUp(){
+       btnSingUp.click();
     }
 }
