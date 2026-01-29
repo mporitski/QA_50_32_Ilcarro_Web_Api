@@ -74,4 +74,5 @@ public class LoginTests extends AppManager {
         System.out.println("right text!!");
         softAssert.assertAll();
     }
+
 }

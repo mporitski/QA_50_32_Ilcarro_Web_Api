@@ -47,4 +47,5 @@ public class BasePage {
         return new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.textToBePresentInElement(element, text));
     }
+
 }

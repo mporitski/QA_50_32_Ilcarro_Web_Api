@@ -35,4 +35,5 @@ public class LoginPage extends BasePage {
     public boolean isLoggedInDisplayed(){
         return isElementDisplayed(popUpSuccessfulLogin);
     }
+
 }

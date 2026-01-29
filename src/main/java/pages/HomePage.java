@@ -26,4 +26,5 @@ public class HomePage extends BasePage {
     public void clickBtnSignUp(){
         btnSignUp.click();
     }
+
 }

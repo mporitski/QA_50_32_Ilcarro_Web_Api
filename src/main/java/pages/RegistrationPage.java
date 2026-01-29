@@ -69,4 +69,5 @@ public class RegistrationPage extends BasePage {
         actions.moveToElement(checkBoxAgree, -x/2, -y/2 ).click().perform();
     }
 
+
 }

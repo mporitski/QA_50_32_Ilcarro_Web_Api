@@ -172,6 +172,7 @@ public class RegistrationTests extends AppManager {
                 "Empty field Password");
         softAssert.assertAll();
     }
+
 }
 
 

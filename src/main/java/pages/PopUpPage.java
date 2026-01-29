@@ -21,4 +21,5 @@ public class PopUpPage extends BasePage{
         return isTextInElementPresentWait(message, text);
     }
 
+
 }
