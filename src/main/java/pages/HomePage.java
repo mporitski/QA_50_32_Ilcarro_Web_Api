@@ -6,8 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.pagefactory.AjaxElementLocatorFactory;
 
-public class HomePage extends BasePage{
-
+public class HomePage extends BasePage {
     public HomePage(WebDriver driver) {
         setDriver(driver);
         driver.get("https://ilcarro.web.app/search");
@@ -15,17 +14,16 @@ public class HomePage extends BasePage{
                 (driver, 10), this);
     }
 
-    @FindBy(xpath = "//a[normalize-space()='Log in']")
+    @FindBy(xpath = "//a[text()=' Log in ']")
     WebElement btnLogin;
-
-    @FindBy(xpath = "//a[normalize-space()='Sign up']")
-    WebElement btnSingUp;
+    @FindBy(xpath = "//a[text()=' Sign up ']")
+    WebElement btnSignUp;
 
     public void clickBtnLogin(){
         btnLogin.click();
     }
 
-    public void clickBtnSingUp(){
-       btnSingUp.click();
+    public void clickBtnSignUp(){
+        btnSignUp.click();
     }
 }
